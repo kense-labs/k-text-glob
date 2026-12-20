@@ -1,4 +1,4 @@
-namespace core;
+namespace text_glob_core;
 import std;
 
 fn valid_pattern(p: const u8[:]) -> bool {
