@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `e77dcdcf2112be7edfaffc70e85967327d0c1645`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `ab4042a111ac9606f458e83e0182435ef7006a99`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为通配符模式匹配器，支持 *、?、[a-z] 与 [!...] 字符类及反斜杠转义，先校验模式语法再执行匹配。
 - [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 14 个，为假的有 6 个。
 - 输入边界为枚举合法通配符模式与畸形未闭合字符类/悬空转义模式搭配多组样本，校验语法拒绝与精确匹配结果。
-- 契约文件 SHA-256 为 `6ff5402dd9075dc99b1bf69acd420aff505e73986a5a5efdd0921f9d8bacf1be`。
+- 契约文件 SHA-256 为 `c8cd9e4d0c68180542093051b6f17e6c9286c2706a92eaba785ed9269c42db90`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if !core::valid_pattern(pattern)` 改为 `if pattern.len == 0` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if !text_glob_core::valid_pattern(pattern)` 改为 `if pattern.len == 0` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

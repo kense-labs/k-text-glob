@@ -1,6 +1,6 @@
 # k-text-glob
 
-K0038 · 通配符匹配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0038 · 通配符匹配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 通配符模式匹配器，支持 *、?、[a-z] 与 [!...] 字符类及反斜杠转义，先校验模式语法再执行匹配。
 
@@ -11,7 +11,7 @@ K0038 · 通配符匹配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import text_glob;`：
 
 ```sh
-k add kense-labs/k-text-glob --version "^0.1.0"
+k add kense-labs/k-text-glob --version "^0.1.1"
 k lock
 k audit
 ```
