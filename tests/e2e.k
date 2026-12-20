@@ -19,5 +19,10 @@ fn main() {
     // 03: empty pattern matches only empty text
     assert(text_glob::match_glob("", "", m) == 0 && m);
     assert(text_glob::match_glob("", "a", m) == 0 && !m);
+
+    // 04: literal character class items & ok diagnostic
+    assert(text_glob::match_glob("[abc]x", "bx", m) == 0 && m);
+    assert(text_glob::match_glob("[abc]x", "dx", m) == 0 && !m);
+    assert(text_glob::glob_diagnostic(0) == "ok");
     print("E2E OK");
 }

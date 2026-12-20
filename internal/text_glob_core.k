@@ -39,22 +39,24 @@ fn match_class(p: const u8[:], start: i64, ch: u8, next_p: i64&) -> bool {
     }
     var hit = false;
     var first = true;
-    while i < p.len {
+    var closed = false;
+    next_p = p.len;
+    while i < p.len && !closed {
         if p[i] == 93 && !first {
             next_p = i + 1;
-            return if neg { !hit } else { hit };
-        }
-        first = false;
-        if i + 2 < p.len && p[i + 1] == 45 && p[i + 2] != 93 {
-            if ch >= p[i] && ch <= p[i + 2] { hit = true; }
-            i += 3;
+            closed = true;
         } else {
-            if ch == p[i] { hit = true; }
-            i += 1;
+            first = false;
+            if i + 2 < p.len && p[i + 1] == 45 && p[i + 2] != 93 {
+                if ch >= p[i] && ch <= p[i + 2] { hit = true; }
+                i += 3;
+            } else {
+                if ch == p[i] { hit = true; }
+                i += 1;
+            }
         }
     }
-    next_p = p.len;
-    return false;
+    return closed && (if neg { !hit } else { hit });
 }
 
 recursive fn match_rec(p: const u8[:], pi: i64, t: const u8[:], ti: i64) -> bool {
