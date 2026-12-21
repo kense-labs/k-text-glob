@@ -3,8 +3,13 @@
 建议导入名为 `text_glob`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-match_glob(input, options) -> Result
-glob_diagnostic(error) -> Diagnostic
+match_glob(pattern: const u8[:], text: const u8[:], matched: bool&) -> i64
+match_glob_with(spec: GlobSpec, pattern: const u8[:], text: const u8[:], matched: bool&) -> i64
+is_valid_glob(pattern: const u8[:]) -> bool
+is_match(pattern: const u8[:], text: const u8[:]) -> bool
+escape_glob(literal: const u8[:], out: u8[>..]&) -> i64
+has_meta(pattern: const u8[:]) -> bool
+glob_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

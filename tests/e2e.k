@@ -24,5 +24,12 @@ fn main() {
     assert(text_glob::match_glob("[abc]x", "bx", m) == 0 && m);
     assert(text_glob::match_glob("[abc]x", "dx", m) == 0 && !m);
     assert(text_glob::glob_diagnostic(0) == "ok");
+    assert(text_glob::is_valid_glob("a*b") && !text_glob::is_valid_glob("[a"));
+    assert(text_glob::is_match("a*b", "axxb") && !text_glob::is_match("[a", "a"));
+    let ci = text_glob::GlobSpec { case_sensitive: false };
+    assert(text_glob::match_glob_with(ci, "SRC/*.K", "src/main.k", m) == 0 && m);
+    var esc: u8[>..] = [];
+    assert(text_glob::escape_glob("a*b?c", esc) == 0 && text_glob::is_match(esc[..], "a*b?c") && !text_glob::is_match(esc[..], "axbyc"));
+    assert(text_glob::has_meta("a*b") && !text_glob::has_meta("a\\*b"));
     print("E2E OK");
 }

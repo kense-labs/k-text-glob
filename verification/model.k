@@ -44,4 +44,10 @@ fn main() {
         law(k, want_ok, rc == 0, post);
         k += 1;
     }
+    var m_ci = false;
+    let rc_ci = text_glob::match_glob_with(text_glob::GlobSpec { case_sensitive: false }, "SRC/*.K", "src/main.k", m_ci);
+    law(k, true, rc_ci == 0, m_ci && text_glob::is_valid_glob("a*b") && text_glob::is_match("a*b", "axxb")); k += 1;
+    var esc: u8[>..] = [];
+    let rc_e = text_glob::escape_glob("a*b", esc);
+    law(k, true, rc_e == 0, text_glob::is_match(esc[..], "a*b") && !text_glob::is_match(esc[..], "axb") && text_glob::has_meta("a*b") && !text_glob::has_meta(esc[..])); k += 1;
 }
