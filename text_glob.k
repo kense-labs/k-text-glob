@@ -6,12 +6,12 @@ struct GlobSpec {
     case_sensitive: bool = true,
 }
 
-fn glob_diagnostic(rc: i64) -> const u8[:] {
+inline fn glob_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "malformed glob pattern";
 }
 
-fn match_glob(pattern: const u8[:], text: const u8[:], matched: bool&) -> i64 {
+inline fn match_glob(pattern: const u8[:], text: const u8[:], matched: bool&) -> i64 {
     matched = false;
     if !text_glob_core::valid_pattern(pattern) {
         return 1;
